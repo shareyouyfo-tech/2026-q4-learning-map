@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 年多元學習資源地圖 | Better Choice：永續生活家，職場好選擇</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+        :root {
+            --theme-pink: #D98BA0;
+            --theme-blue: #5E7EBF;
+            --theme-bg-slate: #F8FAFC;
+        }
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: var(--theme-bg-slate); color: #1e293b; }
+        .map-card { background: #ffffff; border-radius: 1.5rem; border: 1px solid #e2e8f0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+        .map-card:hover { transform: translateY(-6px); box-shadow: 0 20px 25px -5px rgba(94, 126, 191, 0.15), 0 10px 10px -5px rgba(94, 126, 191, 0.08); border-color: var(--theme-blue); }
+        .map-card.selected { border-color: #18568C; box-shadow: 0 0 0 3px rgba(24, 86, 140, 0.18); }
+        .tab-btn { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tab-btn.active { background-color: var(--theme-blue); color: white; box-shadow: 0 10px 15px -3px rgba(94, 126, 191, 0.3); }
+        .tab-btn.q4-active { background: linear-gradient(135deg, #18568C, #BF3326); color: white; box-shadow: 0 10px 20px -3px rgba(24, 86, 140, 0.35); }
+        .tab-btn.q3-active { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; box-shadow: 0 10px 20px -3px rgba(245, 158, 11, 0.4); }
+        .tab-btn.club-active { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white; box-shadow: 0 10px 20px -3px rgba(139, 92, 246, 0.4); }
+        .platform-天下創新 { background-color: #fff1f2; color: var(--theme-pink); border: 1px solid var(--theme-pink); }
+        .platform-圖書館 { background-color: #f0fdf4; color: #166534; border: 1px solid #dcfce7); }
+        .platform-LMS { background-color: #eef2ff; color: var(--theme-blue); border: 1px solid var(--theme-blue); }
+        .card-image-wrapper { width: 100%; aspect-ratio: 16 / 9; background-color: #f8fafc; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #f1f5f9; position: relative; }
+        .card-image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .map-card:hover img { transform: scale(1.04); }
+    </style>
+</head>
+<body class="antialiased pb-24">
+
+    <!-- 導航 -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-4">
+            <h1 class="text-lg font-black text-slate-800">多元學習資源地圖</h1>
+            <div class="px-4 py-2 bg-rose-50 text-rose-800 text-xs font-black rounded-full border border-rose-100">
+                Q4 壓軸：【好永續】智慧共融：高情商溝通模範
+            </div>
+        </div>
+    </nav>
+
+    <!-- 入口 -->
+    <section class="bg-white border-b border-slate-100 py-6">
+        <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-center gap-4">
+            <span class="text-[11px] font-black text-slate-400 uppercase tracking-widest">⚡ 平台快速登入入口：</span>
+            <a href="https://www.leadercampus.com.tw/" target="_blank" class="px-4 py-2 bg-slate-50 rounded-xl border text-xs font-bold hover:bg-rose-50 transition-all">天下創新學習平台</a>
+            <a href="https://yfy.ebook.hyread.com.tw/index.jsp" target="_blank" class="px-4 py-2 bg-slate-50 rounded-xl border text-xs font-bold hover:bg-emerald-50 transition-all">豐學習｜雲端圖書館</a>
+            <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="px-4 py-2 bg-slate-50 rounded-xl border text-xs font-bold hover:bg-indigo-50 transition-all">LMS 學習管理平台</a>
+            <a href="https://ai-club-yfy11m.ai.studio/" target="_blank" class="px-4 py-2 bg-indigo-600 text-white rounded-xl border text-xs font-bold hover:bg-indigo-700 transition-all">AI CLUB 樂活‧智造所</a>
+        </div>
+        <div class="text-center mt-3 text-[10px] text-slate-400">💡 豐學習｜雲端圖書館 登入方式：帳號為身分證字號 (英文大寫) / 密碼為身分證字號後六碼｜未有天下帳號，請登入 LMS「集團領域」報名，系統將另行提供帳密。</div>
+    </section>
+
+    <!-- 導航探索（Q1～Q4 四張完整卡片） -->
+    <header class="py-12 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <button onclick="quickSelect('Q4')" class="bg-white p-5 rounded-3xl border shadow-sm text-left hover:border-rose-400 transition-all ring-2 ring-rose-400/50">
+                <span class="text-[10px] font-black text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full uppercase mb-2 inline-block">✨ 2026/12 壓軸推薦</span>
+                <h4 class="text-sm xl:text-base font-black mb-2 whitespace-nowrap">我想要「高情商溝通與跨年充電」</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">智慧共融溝通術、AI 關鍵思考與睡眠修復特輯。</p>
+            </button>
+            <button onclick="quickSelect('Q3')" class="bg-white p-5 rounded-3xl border shadow-sm text-left hover:border-amber-400 transition-all">
+                <span class="text-[10px] font-black text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full uppercase mb-2 inline-block">🌿 Q3 回顧</span>
+                <h4 class="text-sm xl:text-base font-black mb-2 whitespace-nowrap">我想要「空間美學與療癒」</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">學習美學影響力、森林療癒與內耗釋放。</p>
+            </button>
+            <button onclick="quickSelect('Q2')" class="bg-white p-5 rounded-3xl border shadow-sm text-left hover:border-emerald-400 transition-all">
+                <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full uppercase mb-2 inline-block">⚡ Q2 回顧</span>
+                <h4 class="text-sm xl:text-base font-black mb-2 whitespace-nowrap">我想要「提升續航力」</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">學習大腦科學、精力管理與聰明微休息。</p>
+            </button>
+            <button onclick="quickSelect('Q1')" class="bg-white p-5 rounded-3xl border shadow-sm text-left hover:border-indigo-300 transition-all">
+                <span class="text-[10px] font-black text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full uppercase mb-2 inline-block">💻 Q1 實戰</span>
+                <h4 class="text-sm xl:text-base font-black mb-2 whitespace-nowrap">我想要「數位高效辦公」</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">掌握 AI 工具協作、自動化流程，讓繁瑣庶務減半。</p>
+            </button>
+        </div>
+    </header>
+
+    <!-- 資源列表 -->
+    <main id="resource-section" class="max-w-6xl mx-auto px-4 py-10">
+        <!-- 自動換行顯示，不需滑動即可看完全部主題 -->
+        <div class="flex flex-wrap gap-2 mb-6 items-center">
+            <button onclick="filterTheme('all')" id="btn-theme-all" class="tab-btn px-4 py-2 text-xs font-black rounded-full border border-slate-200 bg-white">所有主題</button>
+            <button onclick="scrollToClub()" class="tab-btn club-active px-4 py-2 text-xs font-black rounded-full">✨ AI Club 樂活・智造所</button>
+            <button onclick="filterTheme('Q4')" id="btn-theme-Q4" class="tab-btn q4-active px-4 py-2 text-xs font-black rounded-full active">🎆 Q4：高情商溝通與跨年特輯</button>
+            <button onclick="filterTheme('Q3')" id="btn-theme-Q3" class="tab-btn px-4 py-2 text-xs font-black rounded-full border border-slate-200 bg-white">✨ Q3：空間美學與永續環境</button>
+            <button onclick="filterTheme('Q2')" id="btn-theme-Q2" class="tab-btn px-4 py-2 text-xs font-black rounded-full border border-slate-200 bg-white">⚡ Q2：精力管理</button>
+            <button onclick="filterTheme('Q1')" id="btn-theme-Q1" class="tab-btn px-4 py-2 text-xs font-black rounded-full border border-slate-200 bg-white">💻 Q1：數位高效辦公</button>
+            <button onclick="filterTheme('WBD')" id="btn-theme-WBD" class="tab-btn px-4 py-2 text-xs font-black rounded-full border border-slate-200 bg-white">📖 閱讀日 (8本特選)</button>
+        </div>
+
+        <!-- 雲端圖書館快捷專區與天下借用提示 -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-10 flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div class="text-slate-600 leading-relaxed">
+                <strong class="text-[#18568C]">🔑 天下帳號借用：</strong>尚未擁有天下帳號者，請登入 LMS「集團領域」報名申請借用，系統將配發專屬帳密（參考代號：<span class="font-bold text-[#18568C]">27y01m</span>）。<span class="ml-2 text-slate-400">｜可勾選多堂卡片底部一鍵批次分享或轉發 Email</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a href="https://yfy.ebook.hyread.com.tw/Template/RWD3.0/publisher-page.jsp?id=1024" target="_blank" class="px-3.5 py-2 bg-[#138a68] text-white rounded-xl font-bold hover:opacity-90 transition">新書上架</a>
+                <a href="https://yfy.ebook.hyread.com.tw/Template/RWD3.0/publisher-page.jsp?id=1024&itemId=2302" target="_blank" class="px-3.5 py-2 bg-white text-[#138a68] border border-[#138a68] rounded-xl font-bold hover:bg-emerald-50 transition">精選書籍</a>
+                <a href="https://forms.gle/VGvExC3TLufLVdce6" target="_blank" class="px-3.5 py-2 bg-[#138a68] text-white rounded-xl font-bold hover:opacity-90 transition">許願購書</a>
+                <a href="https://forms.gle/eVSVZpksdf2r7Wbn9" target="_blank" class="px-3.5 py-2 bg-[#BF3326] text-white rounded-xl font-bold hover:opacity-90 transition">📖 讀冊心得募集</a>
+            </div>
+        </div>
+
+        <div id="resource-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </main>
+
+    <!-- 讀冊心得募集說明區塊 -->
+    <section class="max-w-6xl mx-auto px-4 pb-6">
+        <div class="bg-[#f2fbf8] border-2 border-[#1BBF91] rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+                <h3 class="text-base font-black text-[#138a68] mb-1">📖 讀冊心得募集｜寫心得拿時數，公開分享再享驚喜好禮！</h3>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                    誠摯邀請您登入 <strong>「豐學習｜雲端圖書館」</strong> 閱讀好書！完讀後填寫 <strong>400 字以上閱讀心得</strong>，即可登錄 <strong class="text-[#18568C]">「訓練時數 1 小時」</strong>；若心得獲選公開分享，還能獲得 <strong class="text-[#BF3326]">「精美小禮」</strong> 一份。
+                </p>
+            </div>
+            <a href="https://forms.gle/eVSVZpksdf2r7Wbn9" target="_blank" class="px-5 py-3 bg-[#138a68] hover:opacity-90 text-white text-xs font-black rounded-xl whitespace-nowrap shrink-0">
+                前往寫心得 →
+            </a>
+        </div>
+    </section>
+
+    <!-- AI Club Section -->
+    <section id="club-section" class="max-w-6xl mx-auto px-4 py-12">
+        <div class="bg-white border-2 border-dashed border-[#18568C] rounded-[2rem] p-8 md:p-12 shadow-sm bg-[#f4f8fc]">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="bg-[#18568C] text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">AI CLUB 樂活・智造所 專區</span>
+                <h2 class="text-2xl md:text-3xl font-black text-[#18568C] mt-3 mb-2">歷月精彩主題回顧 ＆ 社群創作票選</h2>
+                <p class="text-sm font-bold text-[#BF3326]">快去投票，幫您喜愛的參賽者拿到【年度成果票選資格】！</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-10">
+                <a href="https://ai-club-yfy11m.ai.studio/" target="_blank" class="px-6 py-3.5 bg-[#BF3326] hover:opacity-95 text-white font-black text-sm rounded-xl shadow-md transition text-center flex items-center justify-center gap-2">
+                    <span>🗳️</span> 前往 11 月作品【投票網】
+                </a>
+                <button onclick="copyVoteInvite(this)" class="px-6 py-3.5 bg-white hover:bg-slate-50 text-[#18568C] border border-[#18568C] font-black text-sm rounded-xl transition text-center flex items-center justify-center gap-2">
+                    <span>📤</span> 複製分享號召投票文案
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10">
+                <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="bg-white border border-slate-300 rounded-2xl p-3 text-center hover:border-[#18568C] transition">
+                    <div class="h-28 bg-slate-50 rounded-xl overflow-hidden mb-3">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKH5-TKj9Pl3bL0pQ10tWSxToD-Q8jTjp0dpxEKzWCHoIByg_FMqb6CIGwQXpQclpxg39thdnsgbsEKOMrVmVRtVjtlm3p60Paorc8ZOjQXSgWE6m7AKevPK10iLwI6qzdFuWtTlA6OWLlSrDzvEi7saiWr1rt19NnlHBfKRvg-rHh1NOAdDor2WxeOpw/s0/%E8%AA%B2%E7%A8%8BEDM%2006%E6%9C%88%E4%B8%BB%E9%A1%8C-%E5%A4%9A%E5%85%83%E5%AD%B8%E7%BF%92%E7%B8%AE%E5%9C%96%E7%94%A8.png" alt="06月 親子共學趣" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[11px] font-bold text-[#1BBF91]">【06月主題｜點圖看回放】</p>
+                    <p class="text-xs font-black text-[#18568C]">AI 親子共學趣</p>
+                </a>
+                <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="bg-white border border-slate-300 rounded-2xl p-3 text-center hover:border-[#18568C] transition">
+                    <div class="h-28 bg-slate-50 rounded-xl overflow-hidden mb-3">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhN2tE_IFxBlY9HBU6KsG5lTiX8-keqt4yXBwm-xdx9k5y0FO5r2zfIg8qOpVE_fCEIBtOonzKlWFlnAObLBdMd64L92EEFSYp-L8-dWH1GlLih2Xp03KuWOT5hAkL5X0ILl5qUcOukYo9XZxD4kRRfzsN4NHwdWzvMFjOnfabmsLjaehP_mwV4ymESzWY/s0/%E8%AA%B2%E7%A8%8BEDM%2007%E6%9C%88%E4%B8%BB%E9%A1%8C-Banner%20v3.png" alt="07月 守護長輩情" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[11px] font-bold text-[#1BBF91]">【07月主題｜點圖看回放】</p>
+                    <p class="text-xs font-black text-[#18568C]">AI 守護長輩情</p>
+                </a>
+                <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="bg-white border border-slate-300 rounded-2xl p-3 text-center hover:border-[#18568C] transition">
+                    <div class="h-28 bg-slate-50 rounded-xl overflow-hidden mb-3">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdqjfbFYp4_K_qqfdWP-hHLfDcR8mfcd1I7shvGu7ZuyqCA-0LHEfG3Vv-Mqt3uc6N0TWPVb4Bx3bYyj1gkAoPNPT6jYPN32gN2pMMnEzyI0v7W-q9in_R321X1qEZCGCQIxynvH6kP4K4lU4ZAn6dJWkXny8jT09yVn5Ga4dg6G1QTO7Ega0M3-0PhrQ/s0/%E8%AA%B2%E7%A8%8BEDM%2008%E6%9C%88%E4%B8%BB%E9%A1%8C-Banner%20EDM.png" alt="08月 美力健康派" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[11px] font-bold text-[#1BBF91]">【08月主題｜點圖看回放】</p>
+                    <p class="text-xs font-black text-[#18568C]">AI 美力健康派</p>
+                </a>
+                <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="bg-white border border-slate-300 rounded-2xl p-3 text-center hover:border-[#18568C] transition">
+                    <div class="h-28 bg-slate-50 rounded-xl overflow-hidden mb-3">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgN5luVJzGdpdGXis829blfmFtL4Fh1BOysS4pe6dzbcfvttdh2nS2xMrraFocOqhrNQXzrOUqep5H9q4XwVDqUH0k5wm71zkaXhX63519HKTJXKWS48v5TdOAZFAFi7bL6DMMV7rnBPMDmB1nV4wDU4lBgECHUTwKAxzMs-G1PdsqtB6rI-_Za2VFxVS8/s0/LMS%E7%8F%AD%E7%B4%9A%E5%9C%96%E7%89%87_09%E6%9C%88%20v2%20%E6%8F%90%E6%A1%88%E7%94%A8.png" alt="09月 AI 萌寵映畫誌" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[11px] font-bold text-[#1BBF91]">【09月主題｜點圖看回放】</p>
+                    <p class="text-xs font-black text-[#18568C]">AI 萌寵映畫誌</p>
+                </a>
+                <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="bg-white border border-slate-300 rounded-2xl p-3 text-center hover:border-[#18568C] transition">
+                    <div class="h-28 bg-slate-50 rounded-xl overflow-hidden mb-3">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4NObnZDGmv7H7tol6W6P_d1smo4sjGEmhHUDd7SclnlaGe-wUMGJWKuqdDoDnEQnjfomYWG3ULnMGplmBEhsfwP55JEdT-35vkH3LEr7iD0-dGuTEMebMZF5ea-rhYuGh85lRzYDLYVDAua-QG3VGyYnXZ4dvUVuPzA3c26vbdWAADPJwwyWrfCj9ILk/s0/LMS%E7%8F%AD%E7%B4%9A%E5%9C%96%E7%89%87_10%E6%9C%88%20v2%20EDM%E7%94%A8%2016%E6%AF%949%20JPG%E6%AA%94.jpg" alt="10月 AI 智慧旅遊家" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[11px] font-bold text-[#1BBF91]">【10月主題｜點圖看回放】</p>
+                    <p class="text-xs font-black text-[#18568C]">AI 智慧旅遊家</p>
+                </a>
+                <a href="https://ai-club-yfy11m.ai.studio/" target="_blank" class="bg-[#fdf2f0] border-2 border-[#BF3326] rounded-2xl p-3 text-center transition">
+                    <div class="h-28 bg-slate-50 rounded-xl overflow-hidden mb-3">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjO4dYE0dAWFesjFrpAYNCV29QDvTWuBwJyWziyeRElUs2IaiN7sIt20PrqTfYzAjz9ReS1UXMgeiKoylB1g9oRxGP8KvpTDL7_qbjm2s2GvPinY_p-LSB9B7zW7DpSiq-zqkf4Oq4xCWdX-QS3AnR1hgTiXTLN-kVfJQ5BGtssO8JPnqzlokCJfY1R_C8/s0/LMS%E7%8F%AD%E7%B4%9A%E5%9C%96%E7%89%87_11%E6%9C%88%20v1%20EDM%E7%94%A8%2016%E6%AF%949.png" alt="11月 AI 生活儀式感" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[11px] font-bold text-[#BF3326]">【11月主題｜投票中 🔥】</p>
+                    <p class="text-xs font-black text-[#BF3326]">AI 生活儀式感</p>
+                </a>
+            </div>
+
+            <div class="bg-white border-l-4 border-[#BF3326] p-5 rounded-r-2xl">
+                <h4 class="font-bold text-[#18568C] text-sm md:text-base mb-2">🏆 獎金辦法與投票截止日</h4>
+                <ul class="text-xs md:text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                    <li><strong>月度獎勵</strong>：每月投稿作品經同仁票選榮登前三名，即可獲贈 <strong class="text-[#BF3326]">500 元超商禮券</strong>。</li>
+                    <li><strong>年度大獎</strong>：單月入選前三強之同仁，直接取得年終決選資格，角逐最高 <strong class="text-[#BF3326]">5,000 元獎金</strong>。</li>
+                    <li><strong>票選截止</strong>：11 月「AI 生活儀式感」至 <strong class="text-[#BF3326]">2027/01/07 18:00</strong> 止，快前往投票支持您喜愛的參賽者！</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- LMS 登入指引 -->
+    <section class="max-w-6xl mx-auto px-4 pb-8">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center">
+            <h3 class="text-base font-black text-[#BF3326] mb-3">🔑 LMS 企業數位學習平台登入指引</h3>
+            <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="inline-block max-w-2xl w-full">
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczO0IUoBLpV8ARQjwyY7tQor9_2FyRXFSGBZ3VYw_-h51HAQ0kFRpsFF3ibHPzEpPSRWzuntpt5_e94AwvINCk4ThIsDBQ9YXERhK50xR8cl2yZ2KEc=s0" alt="LMS 登入指南" class="w-full h-auto rounded-xl border border-slate-300 mx-auto">
+            </a>
+            <p class="text-xs text-slate-500 mt-3">( 點擊上方圖片即可快速開啟登入頁面 )</p>
+        </div>
+    </section>
+
+    <!-- 年度盛事 -->
+    <section class="max-w-6xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-black text-slate-900 mb-2">年度盛事</h2>
+        <p class="text-slate-500 mb-10 text-lg font-bold">2026 年度系列講座</p>
+        <div class="grid md:grid-cols-2 gap-6 mb-12">
+            <!-- 上半年度主題卡片 -->
+            <div class="p-8 bg-white border border-indigo-100 rounded-3xl shadow-sm flex flex-col">
+                <span class="text-xs font-black text-indigo-500 uppercase tracking-widest">上半年主題</span>
+                <h3 class="text-2xl font-black mt-2 mb-5 text-slate-800">智慧工具啟動關鍵思考</h3>
+                <div class="space-y-3 mt-auto">
+                    <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdXI6ABcfVCNrwjYy60Vs9f_FpyfO0y_zpRiaQaIEe0L0FLXl4qfU2OAkgcmtiLq8ZzkFrUljA5uqjbaOhgqoMa1iHhldKIqBzWqYOgJgmldA-gTFi1ZcjGxdgn9tG9muu071M5xU__D0bCu91Mnlklfl7cO-Gy8gRMA14a24p_ll3DYbW3KNoUs4C3aw/s0/%E9%80%9A%E8%AD%98-1_AI%E6%99%82%E4%BB%A3%E6%9C%80%E9%87%8D%E8%A6%81%E7%9A%84%E6%80%9D%E8%BE%A8%E5%8A%9B%E8%88%87%E6%8F%90%E5%95%8F%E5%8A%9B%0A.png" alt="AI時代最重要的思辨力與提問力" class="w-20 h-12 object-cover rounded-lg shrink-0">
+                        <span class="text-xs font-bold text-slate-800 leading-snug">AI時代最重要的思辨力與提問力</span>
+                    </a>
+                    <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTCXsya9fuslrpcXmfre3gMIsrG6i-eOeUc1YB-zuLM9DTa8xpZ6qgFkGVUC7tvF7OsTEhAsd4j9tm_-3SxfNgKAvMiLs8EKsAO4WbaGbOJ9RpaP1xXm443riBtpPcRoK3PsMAGG-vEx0dXGeaqRxqkWksyqmlJDqwpt_iuEEfVaK-5ZcNppRF7dbpBfg/s0/%E9%80%9A%E8%AD%98-2_AI%E7%9A%84%E5%87%BA%E7%8F%BE%EF%BC%8C%E8%AE%93%E4%BA%BA%E7%9A%84%E5%83%B9%E5%80%BC%E6%9B%B4%E5%8A%A0%E5%B1%95%E7%8F%BE.png" alt="AI的出現，讓人的價值更加展現" class="w-20 h-12 object-cover rounded-lg shrink-0">
+                        <span class="text-xs font-bold text-slate-800 leading-snug">AI的出現，讓人的價值更加展現</span>
+                    </a>
+                    <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbwKD0vRekhlNaX3eWIx4SZUC5x-WaEbS_X_WImaKGVENHltWoGM7f8uhhcMnqArpzsXGjAZDcixX4WKeibgRbl58QGkAXyHDwMkkG_I3dWscvl7vfBqdMx9m9GmrO9-FPmBGtHB7mDJ-gr3UuLHgaXh8812tKH1fn0k3tj_IZ4T9Q-GGXxnJqR2_Nddc/s0/%E9%80%9A%E8%AD%98-3_%E7%95%B6%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E7%94%A8%20AI%20%E5%81%9A%E5%87%BA%E6%BC%82%E4%BA%AE%E7%B0%A1%E5%A0%B1.png" alt="當人人都能用 AI 做出漂亮簡報，「會說」的人將加倍值錢" class="w-20 h-12 object-cover rounded-lg shrink-0">
+                        <span class="text-xs font-bold text-slate-800 leading-snug">當人人都能用 AI 做出漂亮簡報，「會說」的人將加倍值錢</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 下半年度主題卡片 -->
+            <div class="p-8 bg-white border border-emerald-100 rounded-3xl shadow-sm flex flex-col">
+                <span class="text-xs font-black text-emerald-600 uppercase tracking-widest">下半年主題</span>
+                <h3 class="text-2xl font-black mt-2 mb-5 text-slate-800">蓄積能量煥發高效續航</h3>
+                <div class="space-y-3 mt-auto">
+                    <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi75NijZ96TS7xJ__sr9EkZND1BdmSvDRMM0eWAh_D0DhsI2gYsm1udnrFQOCTbOPyrLUkfg8FJNsKXzGbsUQc3_QRTtmk89H8DefmFKDEE5DSGXgICuro2sSYqPfKR_kwnBd5MPE5OiXa0PoPmHoc8WRSQwyze9X5EWWpWb9W2gCXuCoozuhtfnNhbvO0/s0/%E9%80%9A%E8%AD%98-4_%E6%93%BA%E8%84%AB%E9%81%8E%E5%8B%9E.png" alt="擺脫過勞，擁有好眠與生活控制感《好好休息》" class="w-20 h-12 object-cover rounded-lg shrink-0">
+                        <span class="text-xs font-bold text-slate-800 leading-snug">擺脫過勞，擁有好眠與生活控制感《好好休息》</span>
+                    </a>
+                    <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhg3mIDYu351nAYGNr3vn-XlOq5Sle_5TwFLVtmuAphY36xWABZuFrPImYAw8NGEKTkuoI49bpxIiD9H_9b12uPvZiZ94wECY5hkP_6o8cyzsSSODln6xVuO2PCtzATJjPpKVmt2013udh9Y-K5d1zNqf0Q3Ibz9P6qEVwf7qUHnOqDaNWYxFBQw8VayL0/s0/%E9%80%9A%E8%AD%98-5_%E7%9C%8B%E6%87%82%E6%99%82%E9%96%93%E5%8C%B1%E4%B9%8F.png" alt="看懂時間匱乏：你需要的不是善用時間，而是增加一點餘裕，減少負擔" class="w-20 h-12 object-cover rounded-lg shrink-0">
+                        <span class="text-xs font-bold text-slate-800 leading-snug">看懂時間匱乏：你需要的不是善用時間，而是增加一點餘裕，減少負擔</span>
+                    </a>
+                    <a href="https://lms.yfy.com/ehrd/eHRDOrg" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUUo7f23lcuC9rDFtCmrsvc3w96jX18pHYzVIuAx_spqMqdVoA4SMWncv0kUyybXXPyWZMXPXjDxJGzL2po0EOeDeW-yHxmW2xs6R0fc7_rgEOCtnhNcpSaEMJfDimG_5CIulh9vdGwn-pLclDoV5XJG5KsxDYk0uzPvoMD05Tz02rxvG6DC8k95kvCFM/s0/%E9%80%9A%E8%AD%98-6_%E6%97%A9%E7%9D%A1%E7%9D%A1%E7%9A%84%E5%B0%91%20%E7%9D%A1%E7%9C%A0%E8%B7%9F%E8%91%97%E6%BC%94%E5%8C%96%E8%B5%B0.png" alt="早睡睡的少 睡眠跟著演化走｜半夜2點醒來的原因" class="w-20 h-12 object-cover rounded-lg shrink-0">
+                        <span class="text-xs font-bold text-slate-800 leading-snug">早睡睡的少 睡眠跟著演化走｜半夜2點醒來的原因</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <p class="text-center font-black text-slate-400 italic mb-10">Better Choice：永豐餘生活家，職場好選擇</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="p-6 bg-slate-100 rounded-2xl border border-slate-200">
+                <p class="text-[10px] font-black text-slate-500 uppercase mb-2">Q1 已完成</p>
+                <p class="font-bold text-slate-800">【好選擇】<br>職人進化：數位高效辦公術</p>
+            </div>
+            <div class="p-6 bg-slate-100 rounded-2xl border border-slate-200">
+                <p class="text-[10px] font-black text-slate-500 uppercase mb-2">Q2 已完成</p>
+                <p class="font-bold text-slate-800">【好日常】<br>精力管理：大腦的高效續航力</p>
+            </div>
+            <div class="p-6 bg-slate-100 rounded-2xl border border-slate-200">
+                <p class="text-[10px] font-black text-slate-500 uppercase mb-2">Q3 已完成</p>
+                <p class="font-bold text-slate-800">【好日常】<br>空間美學：打造個人永續環境</p>
+            </div>
+            <div class="p-6 bg-rose-50 rounded-2xl border border-rose-200">
+                <p class="text-[10px] font-black text-rose-700 uppercase mb-2">Q4 跨年特刊</p>
+                <p class="font-bold text-slate-800">【好永續】<br>智慧共融：高情商溝通模範</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 text-center border-t border-slate-200 bg-white mt-10">
+        <p class="text-slate-800 font-black text-sm mb-2 italic">Goodbye 2026, Hello 2027！Better Choice：永豐餘生活家，職場好選擇。</p>
+        <p class="text-slate-400 text-[10px] font-bold tracking-widest uppercase">© 2026 YFY Group. All rights strictly reserved.</p>
+    </footer>
+
+    <!-- 浮動多堂批次分享工具列 -->
+    <div id="batch-share-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden w-[calc(100%-2rem)] max-w-2xl bg-[#18568C] text-white rounded-2xl shadow-2xl border border-white/20 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm font-black">
+            已選取 <span id="selected-count" class="text-amber-300 text-base">0</span> 堂資源
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button onclick="copyBatchShare(this)" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black rounded-xl transition">
+                📋 複製分享文案
+            </button>
+            <button onclick="emailBatchShare()" class="px-4 py-2 bg-[#BF3326] hover:opacity-90 text-white text-xs font-black rounded-xl transition">
+                ✉️ Email 轉發
+            </button>
+            <button onclick="clearSelections()" class="px-3 py-2 bg-white/15 hover:bg-white/25 text-white text-xs font-bold rounded-xl transition">
+                清除
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const resourceData = [
+            // ==================== Q4 主題內容（2026/12 跨年特刊） ====================
+            { theme: "Q4", tag: "數位溝通", platform: "天下創新", title: "溝通全攻略：數位時代高效率溝通與專業形象塑造術", time: "精選課程", author: "天下創新學院", desc: "掌握數位時代的高效率溝通策略與專業形象塑造，減少誤解與內耗。", link: "https://www.leadercampus.com.tw/course-set/1886", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgeLmoxOhEwYWc2FooZC2Xrc3bo1tdJ8YeD8aDF0WRuvLW2foqzirN0rZlec281gHC2xopCeYvp8n1sI605XexiC6UKV2WDhBlRXdjnKf86mBfEenIwpP5pWxfSLOEXRIGSexgzacOEfERH1SWx3pKMFKIElWVz4rj8RHoFTzLPV6MvSzU9amawn4ms52s/s0/%E5%A4%A9%E4%B8%8B-1_%E6%95%B8%E4%BD%8D%E6%99%82%E4%BB%A3%E9%AB%98%E6%95%88%E7%8E%87%E6%BA%9D%E9%80%9A.png" },
+            { theme: "Q4", tag: "會議引導", platform: "天下創新", title: "告別假共識！從有效開會到精準決策的引導全攻略", time: "精選課程", author: "天下創新學院", desc: "強化跨部門會議引導與決策品質，讓討論真正收斂為可行行動。", link: "https://www.leadercampus.com.tw/course-set/1891", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhTl68cr7y6UyCWZNLfxEbnh8fBj8EzpuN7f6_yLZ4fBwk-f9CCmoWgPXLBENohPee5YAnXgFtBfT2sCyRFibZAZ3-ttw5Ox3wYpTckMTfjq_2xPGNEDfbr2CrV9IAk4WTC_5DBUd1EABYSDdR3K54LIBYOENLHiBQ6YRTugI2IvA9Jmg0eO7HEyTPLYco/s0/%E5%A4%A9%E4%B8%8B-2_%E5%91%8A%E5%88%A5%E5%81%87%E5%85%B1%E8%AD%98.png" },
+            { theme: "Q4", tag: "表達技巧", platform: "天下創新", title: "掌握4個溝通關鍵，讓你開口說話不彆扭", time: "精選課程", author: "天下創新學院", desc: "拆解日常溝通核心關鍵，提升臨場表達自信與說服力。", link: "https://www.leadercampus.com.tw/course-set/2180", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimhID4zZ7gDLBvKtcKiDmYJT5tszTxFmFQPD6FeQzNQYjewzWDxNsNx4V4DzPcMm04zV1cTr6uHQDK-i9AY3eeTMEAQ0wWiZRxuaiV7efUiS7e0jcmblaguNz242t2flZyzuUR8Qx2NxzS2FECawBhQDGaAPjuE-FRm-6FHvZmpm1bcJ6mq1OddyeVsb8/s0/%E5%A4%A9%E4%B8%8B-3_%E6%8E%8C%E6%8F%A14%E5%80%8B%E6%BA%9D%E9%80%9A%E9%97%9C%E9%8D%B5.png" },
+            { theme: "Q4", tag: "高情商表達", platform: "圖書館", title: "溝通高手!高情商表達，即使說「不」也能贏得尊重", time: "電子書", author: "于木魚 等著", desc: "崧燁文化選書，學習在職場與生活中建立界線並兼顧關係。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=429520", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgi08X7JEZYi0Xx5vdz1GEeCGI2IKxZxMuP9b5rXN4BredUn6B14yV9UUcyFosBLS4Q0i-OLeBs9fy0EJoKOKnKowuL61JKM8cRm8lyK0u7YEoy8BoXJx3L7CmTsK4-Az6WyboCjmgLtz9Izfyvdd7UNioFZQVySYLyi6DqpzXfBd-t_bUrR4RpdvkydP8/s0/book-1_%E6%BA%9D%E9%80%9A%E9%AB%98%E6%89%8B!%E9%AB%98%E6%83%85%E5%95%86%E8%A1%A8%E9%81%94.png" },
+            { theme: "Q4", tag: "跨世代溝通", platform: "圖書館", title: "多贏溝通力：讓跨世代團隊都買單的超級說話秘訣", time: "電子書", author: "李勝隆 等著", desc: "創意市集選書，促進跨世代、跨部門共識與合作。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=485903", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhzDNs-7li9B6p94r0Hbf3GJcnPnSAXF5G7JHwkcYkou6mWSm_GbHYfzhbq5-S49KJWZicdZWyBNHqc_7tKmBAsV_T3ob8IU9lncAwz0PNXQqvoyk_DiqfXS5HN_BbzekbA04sJBf31YF0FzNRV_N5Yu4KstX8wlypXzEDugBe2xs-qfdgwTw-gNdBsrKo/s0/book-2_%E5%A4%9A%E8%B4%8F%E6%BA%9D%E9%80%9A%E5%8A%9B.png" },
+            { theme: "Q4", tag: "思維重置", platform: "圖書館", title: "如何讓討厭的人通通消失：放下情緒內耗的思維重置法", time: "電子書", author: "堀Motoko 著", desc: "楓書坊選書，透過心理界線與思維重置降低人際摩擦。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=514534", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgTcjhep8CcJr4Bj-rlJbwOiNVG3dEpjroy-n-zYKC6yUo2bmVBwgkdna83cqMuA4HSuXObsM_n8cHqDLNuZx5ZgEngHKoa3yNdb19cdMA3eN8UFdBL4kxPsY152o2KTHRz8BdDTulDOucnWtVqenBUcXI6qN31oQkiqmzWI5dYa3UJ3pFsL-cid-gKBDA/s0/book-3_%E5%A6%82%E4%BD%95%E8%AE%93%E8%A8%8E%E5%8E%AD%E7%9A%84%E4%BA%BA%E9%80%9A%E9%80%9A%E6%B6%88%E5%A4%B1.png" },
+            { theme: "Q4", tag: "心靈成長", platform: "LMS", title: "為什麼你無法成為「情緒穩定」的大人？解析過度壓抑情緒的代價", time: "通識類", author: "LMS 精選講座", desc: "理解情緒壓抑對身心與溝通的影響，建立穩定的內在調節力。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCks_2Jg_Q-c0AS2O6UaiNhelpUBlGlD-ZGsEKd6ZghMt2DI5awappzXP6K4-DriCG7aNQHwZiYzLCR_5ldfXBxc0TevXlCF6K9m_ex-VruRK_t59geEQ7WbSKIA6zxAT7hbw-tkWi2Oi-UvjHNUnClry2f_vbUslu-m0zY_zGkKU-ZRT7ndSLdoaau10/s0/YT-1_%E5%BF%83%E9%9D%88-%E8%A7%A3%E6%9E%90%E9%81%8E%E5%BA%A6%E5%A3%93%E6%8A%91%E6%83%85%E7%B7%92%E7%9A%84%E4%BB%A3%E5%83%B9.png" },
+            { theme: "Q4", tag: "創新變革", platform: "LMS", title: "AI革命，要從老闆開始！自己先痛苦才知道從那裡下手", time: "核心職能", author: "LMS 精選講座", desc: "從實務痛點切入 AI 轉型與領導視角。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxFIsa6rKygVcELTdrPGw-UbJLomfrggNrqM_UMX7cMixth9ooDr9OivQGLHUtVJUmofH0RYoblzMTXgXBtG5Q0gKwfdKiHEBreYeyIx8v_1jOj5L42ow73NDQFHUEqfOv9UEPGsMjDK99UiKOzkCFEt7JYI7N3o6HF272Vrt3q2_bq9E_1Mwwy4PtMPw/s0/YT-2_%E5%89%B5%E6%96%B0-AI%E9%9D%A9%E5%91%BD%EF%BC%8C%E8%A6%81%E5%BE%9E%E8%80%81%E9%97%86%E9%96%8B%E5%A7%8B.png" },
+            { theme: "Q4", tag: "管理領導", platform: "LMS", title: "太能幹反而升不了官？三招打破職涯「黃金牢籠」", time: "管理類", author: "LMS 精選講座", desc: "盤點職涯發展瓶頸與授權思維，拓展影響力。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivlfA69GdCyDitUvOKiRLSQ7LhEZ_1c6p26m7UHrKKGvFO7C_zqBOqLRz3F8_ZDyXOEIxPgpsxqvc3KwcEF97dGp4pDCVy3wjdV50seJLSShnXBF1niv298gR9GTmPglktopF78ENkWrDk5Uo5LrkmckzEwu0-Cy-gy4MQAYDASPNLRWVC567HfTO_Fq0/s0/YT-3_%E7%AE%A1%E7%90%86-%E4%B8%89%E6%8B%9B%E6%89%93%E7%A0%B4%E8%81%B7%E6%B6%AF%E3%80%8C%E9%BB%83%E9%87%91%E7%89%A2%E7%B1%A0%E3%80%8D%0A.png" },
+            { theme: "Q4", tag: "企業永續", platform: "LMS", title: "翻轉廢棄物的綠色生活革命｜循環新國力", time: "專業類", author: "LMS 精選講座", desc: "以循環經濟視角推動永續行動與生活轉型。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhz57AtCE1pgQpsCEk0nKlI0iDoRrnlRp03ES6voNWuxco2ItNBP94RDarZ66xt-9suH4ulbS9E4HH6MiRXlqe5rgxjHET5_wzX_DBOpqRzpNKsowRswepoundETg3PjoNXLuFGWLeV0zHgAaRXPHJVbT95oMlFa-uyiab7xA4XuXiYuHNpmGCapzlr7Bk/s0/YT-4_%E6%B0%B8%E7%BA%8C-%E7%BF%BB%E8%BD%89%E5%BB%A3%E6%A3%84%E7%89%A9%E7%9A%84%E7%B6%A0%E8%89%B2%E7%94%9F%E6%B4%BB%E9%9D%A9%E5%91%BD.png" },
+            { theme: "Q4", tag: "跨年特輯・好選擇", platform: "LMS", title: "AI時代最重要的思辨力與提問力", time: "跨年特輯", author: "LMS 精選影音", desc: "不被工具取代的智慧選擇，掌握關鍵思辨與提問能力。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdXI6ABcfVCNrwjYy60Vs9f_FpyfO0y_zpRiaQaIEe0L0FLXl4qfU2OAkgcmtiLq8ZzkFrUljA5uqjbaOhgqoMa1iHhldKIqBzWqYOgJgmldA-gTFi1ZcjGxdgn9tG9muu071M5xU__D0bCu91Mnlklfl7cO-Gy8gRMA14a24p_ll3DYbW3KNoUs4C3aw/s0/%E9%80%9A%E8%AD%98-1_AI%E6%99%82%E4%BB%A3%E6%9C%80%E9%87%8D%E8%A6%81%E7%9A%84%E6%80%9D%E8%BE%A8%E5%8A%9B%E8%88%87%E6%8F%90%E5%95%8F%E5%8A%9B%0A.png" },
+            { theme: "Q4", tag: "跨年特輯・好選擇", platform: "LMS", title: "AI的出現，讓人的價值更加展現", time: "跨年特輯", author: "LMS 精選影音", desc: "在 AI 協作時代放大同理心、判斷力與創造力。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTCXsya9fuslrpcXmfre3gMIsrG6i-eOeUc1YB-zuLM9DTa8xpZ6qgFkGVUC7tvF7OsTEhAsd4j9tm_-3SxfNgKAvMiLs8EKsAO4WbaGbOJ9RpaP1xXm443riBtpPcRoK3PsMAGG-vEx0dXGeaqRxqkWksyqmlJDqwpt_iuEEfVaK-5ZcNppRF7dbpBfg/s0/%E9%80%9A%E8%AD%98-2_AI%E7%9A%84%E5%87%BA%E7%8F%BE%EF%BC%8C%E8%AE%93%E4%BA%BA%E7%9A%84%E5%83%B9%E5%80%BC%E6%9B%B4%E5%8A%A0%E5%B1%95%E7%8F%BE.png" },
+            { theme: "Q4", tag: "跨年特輯・好選擇", platform: "LMS", title: "當人人都能用 AI 做出漂亮簡報，「會說」的人將加倍值錢", time: "跨年特輯", author: "LMS 精選影音", desc: "用故事與重點敘事說服利害關係人，讓簡報真正發揮影響力。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbwKD0vRekhlNaX3eWIx4SZUC5x-WaEbS_X_WImaKGVENHltWoGM7f8uhhcMnqArpzsXGjAZDcixX4WKeibgRbl58QGkAXyHDwMkkG_I3dWscvl7vfBqdMx9m9GmrO9-FPmBGtHB7mDJ-gr3UuLHgaXh8812tKH1fn0k3tj_IZ4T9Q-GGXxnJqR2_Nddc/s0/%E9%80%9A%E8%AD%98-3_%E7%95%B6%E4%BA%BA%E4%BA%BA%E9%83%BD%E8%83%BD%E7%94%A8%20AI%20%E5%81%9A%E5%87%BA%E6%BC%82%E4%BA%AE%E7%B0%A1%E5%A0%B1.png" },
+            { theme: "Q4", tag: "跨年特輯・好日常", platform: "LMS", title: "擺脫過勞，擁有好眠與生活控制感《好好休息》", time: "跨年特輯", author: "LMS 精選影音", desc: "建立高品質睡眠與修復節奏，找回對生活的掌控感。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi75NijZ96TS7xJ__sr9EkZND1BdmSvDRMM0eWAh_D0DhsI2gYsm1udnrFQOCTbOPyrLUkfg8FJNsKXzGbsUQc3_QRTtmk89H8DefmFKDEE5DSGXgICuro2sSYqPfKR_kwnBd5MPE5OiXa0PoPmHoc8WRSQwyze9X5EWWpWb9W2gCXuCoozuhtfnNhbvO0/s0/%E9%80%9A%E8%AD%98-4_%E6%93%BA%E8%84%AB%E9%81%8E%E5%8B%9E.png" },
+            { theme: "Q4", tag: "跨年特輯・好日常", platform: "LMS", title: "看懂時間匱乏：你需要的不是善用時間，而是增加一點餘裕，減少負擔", time: "跨年特輯", author: "LMS 精選影音", desc: "重新盤點時間配置與承諾邊界，替 2027 留出呼吸空間。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhg3mIDYu351nAYGNr3vn-XlOq5Sle_5TwFLVtmuAphY36xWABZuFrPImYAw8NGEKTkuoI49bpxIiD9H_9b12uPvZiZ94wECY5hkP_6o8cyzsSSODln6xVuO2PCtzATJjPpKVmt2013udh9Y-K5d1zNqf0Q3Ibz9P6qEVwf7qUHnOqDaNWYxFBQw8VayL0/s0/%E9%80%9A%E8%AD%98-5_%E7%9C%8B%E6%87%82%E6%99%82%E9%96%93%E5%8C%B1%E4%B9%8F.png" },
+            { theme: "Q4", tag: "跨年特輯・好日常", platform: "LMS", title: "早睡睡的少 睡眠跟著演化走｜半夜2點醒來的原因", time: "跨年特輯", author: "LMS 精選影音", desc: "從演化與生理節律理解夜醒原因，打造高效率修復術。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUUo7f23lcuC9rDFtCmrsvc3w96jX18pHYzVIuAx_spqMqdVoA4SMWncv0kUyybXXPyWZMXPXjDxJGzL2po0EOeDeW-yHxmW2xs6R0fc7_rgEOCtnhNcpSaEMJfDimG_5CIulh9vdGwn-pLclDoV5XJG5KsxDYk0uzPvoMD05Tz02rxvG6DC8k95kvCFM/s0/%E9%80%9A%E8%AD%98-6_%E6%97%A9%E7%9D%A1%E7%9D%A1%E7%9A%84%E5%B0%91%20%E7%9D%A1%E7%9C%A0%E8%B7%9F%E8%91%97%E6%BC%94%E5%8C%96%E8%B5%B0.png" },
+
+            // ==================== Q3 主題內容 ====================
+            { theme: "Q3", tag: "美學影響力", platform: "天下創新", title: "用美學影響力打造品牌新視角", time: "30分鐘", author: "寶琳·布朗", desc: "前 LVMH 北美董事會主席帶領，探討美學如何超越外觀，成為企業與消費者建立緊密情感連結的關鍵優勢。", link: "https://www.leadercampus.com.tw/course-set/1340", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgtYSLBuVy9jDXYXyq1ZKJi_3E5rfMzYr2_lFnYlg0ImJWTDhXE9lQ4eqq5cUAP7NqXNOfSAk1EEJuvhS6wqcTBuQZaJzcebT4qAJ33FRQi78dQoV7BYJHqW1nWL_GsaH1k9QmH7jXXGTdAlblXW69nY8EH9HkPcUR_sIix9atgcrWiz-HC7RLaj0a09Ds/s0/%E5%A4%A9%E4%B8%8B-1_%E7%94%A8%E7%BE%8E%E5%AD%B8%E5%BD%B1%E9%9F%BF%E5%8A%9B%E6%89%93%E9%80%A0%E5%93%81%E7%89%8C%E6%96%B0%E8%A6%96%E8%A7%92.png" },
+            { theme: "Q3", tag: "睡眠修復", platform: "天下創新", title: "揮別睡眠債！打造高效恢復力", time: "41分鐘", author: "王冠翔", desc: "科學解析睡眠債對大腦與身體的影響，建立能徹底重啟精力的恢復策略。", link: "https://www.leadercampus.com.tw/course-set/2026", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgWk0DA0K7vFwmIDQJkvlC1DFfMWmem_VPCg22BJk0VOpF4e0BgWqFWmuCEh6tKN468KHq8af-t-WWvda7Zf1PBW8uHenLP_0v-2LooUNlYZHbR_rxl1sKSDYMwYK27-FnDnvwA_J-IXMZnexKaAd0xQrumv0KtEkOGXpaQJKZMzo5KMIfX-z1eIbBk5lU/s0/%E5%A4%A9%E4%B8%8B-2_%E6%8F%AE%E5%88%A5%E7%9D%A1%E7%9C%A0%E5%82%B5.png" },
+            { theme: "Q3", tag: "森林療癒", platform: "天下創新", title: "感到無力、焦慮？讓森林療癒帶你找回情緒安定", time: "29分鐘", author: "余家斌 教授、黃麗燕", desc: "運用自然環境與森林療癒的力量，釋放職場壓力，找回內心的情緒安定。", link: "https://www.leadercampus.com.tw/course-set/1871", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6KkhtrbDrlqCIJdDMREAzdqIMi34x27OdjUW8DyA8FG7BWBtTeGgkSINgVS81Y3LSzmWdsabyE1BzZWNOOTIP0-NRh77AcA9WT3-4EnX3Koz_0FHLFVM_OIqp7ezOFvj8SzjKxU_VL20bo8eUOH2BkhnfXTfpnq9Cpr6TFV36aXlIo-smSp0Vcp0C1gg/s0/%E5%A4%A9%E4%B8%8B-3_%E8%AE%93%E6%A3%AE%E6%9E%97%E7%99%82%E7%99%92%E5%B8%B6%E4%BD%A0%E6%89%BE%E5%9B%9E%E6%83%85%E7%B7%92%E5%AE%89%E5%AE%9A.png" },
+            { theme: "Q3", tag: "藝術靈感", platform: "圖書館", title: "永恆的點點女王：草間彌生", time: "電子書", author: "周姚萍 編寫", desc: "透過草間彌生的傳奇藝術生命，激發對色彩、空間與美學的無限想像。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=326093", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhCk7SUQ4RtUz_AVmmDXet7p31w1PoiL00Y-KLL0CW0mQM9VNS26zWMGgu8BBR_FZ8HhlG4qfPGu1jhfx6oESW1rrwzqBINHDeLjmGYfXCA89Vvk7387Nfwr5M1WnXBIG-ECGzYlRRsthf3ll1Pbf-2oGTpgcF1WuibsF6v50hxCB1zB7wfKrqnMMSrGU/s0/book-1_%E6%B0%B8%E6%81%86%E7%9A%84%E9%BB%9E%E9%BB%9E%E5%A5%B3%E7%8E%8B.png" },
+            { theme: "Q3", tag: "核心技能", platform: "圖書館", title: "工作不焦慮！菁英必備的58項核心技能", time: "電子書", author: "李文勇 著", desc: "拆解職場基本功與整理技巧，有效消除環境與思緒帶來的內耗與焦慮。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=460067", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEirY3ugkQviBq7tNkM-DLWeb5ceddId59VrT7dLx9RsGPFkDWn7AA2CjsHaauRa8J-yOjsdTBjz8lM7u4CkWKeHfv_4Vw2_BI0ncBP9kfwTJDWwPsT0_DYRIOLqh6bSlfbtr1haUsNOAvdsF_t2yJrgJfTB8sVYEy7oBl2zaQRvRGk5AogRHrwB7b2nf8k/s0/book-2_%E5%B7%A5%E4%BD%9C%E4%B8%8D%E7%84%A6%E6%85%AE.png" },
+            { theme: "Q3", tag: "認知行為", platform: "圖書館", title: "你不是焦慮，你只是困在想法的慣性迴圈", time: "電子書", author: "賽斯.J.吉里漢", desc: "7週認知行為治療（CBT），帶領你重塑大腦思考，找回內在平靜。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=480812", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhWpk2Riw_xQGJSuheCtoaoN2sKZn1J7FJpcg3MXON3HO1wr7GHYFVuf7ykX_HZ_NE62MEhyiW4DF9B0oiPcP7ol_RSqYr3RreJWoLDx_JsO1937VTyTGaLv1QVs9ix4M2cacm4l2jEjty1AqTaCVsVaVY7mKoQKpfQN_bspsAsq1ZjDseXdXnQxMMWUA4/s0/book-3_%E4%BD%A0%E4%B8%8D%E6%85%AF.png" },
+            { theme: "Q3", tag: "心靈成長", platform: "LMS", title: "如何停止內耗？你一直滿足別人期待，成長不會發生！", time: "0.20h", author: "LMS 平台", desc: "探討擺脫精神內耗、專注於自我成長與心理空間重建的關鍵思維。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjArzipSgbvOw6MzZiNvyJu4h-zaNO5iA1jb0vOWyghyDSphGbSxEGV_yHkG3jTrdr3_2SeqBTuTt3_1AtdIdqpEDyqdffJlrISpeP73lHdv9atmMZgnjMdg4b0KsDuYW_wDb73o-I0b-px543Mp8XbKGZtTSBB61u2HO69BIWnBH8R7Zn6-0orJmL8gm4/s0/YT-1_%E5%BF%83%E9%9D%88-%E5%A6%82%E4%BD%95%E5%81%9C%E6%AD%A2%E5%85%A7%E8%80%97%0A.png" },
+            { theme: "Q3", tag: "創新變革", platform: "LMS", title: "化工男大二開始靠知識賺錢，31歲如何打造年收千萬的一人公司", time: "0.25h", author: "LMS 平台", desc: "分享個人知識變現與打造彈性工作模式的實踐心法。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjA11Jz-rnoEHih98m2a0xDRKOjZTwdBtM1zWou91NIHoN8f3kj022GdqIrAGV3l2go91N7VspLltzhSCUGOCNnZXrprWL9CkYiZvu_u-iZ1GjmLD60bY5t-saCkcGtpBLs6Kz-w3Mk9G2R8-BD0V8UXGxi5JdeT623kKO3d_uzhEIvRsFtT8P4kzuC7DQ/s0/YT-2_%E5%89%B5%E6%96%B0-%E5%8C%96%E5%B7%A5%E7%94%B7%E5%A4%A7%E4%BA%86%E9%96%8B%E5%A7%8B%E9%9D%A0%E7%9F%A5%E8%AD%98%E8%B3%BA%E9%8C%A2.png" },
+            { theme: "Q3", tag: "管理領導", platform: "LMS", title: "每週花6.4小時幫AI擦屁股？你是在自動化，還是「AI保姆」手動除錯？", time: "0.20h", author: "LMS 平台", desc: "探討數位工作流的品質控管與效能優化，避免陷入無效的數位內耗。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifoAR_guXKvgwCN5sm_tUAEoJk1S7pIpldkkTvEP8RagwCHgkD3FhsKa-tmxpvIb4BSrfJ4EPWkljFQReQUcIsXwsCQGQK7yezDSyrz5M9FDync7MFFTVV4U_lKOPmkXJJ2CbNuWmThgmGKSDtxMqMfDCJLponICtMx7dmJE5dVYBySl1S4S3Jqc93mFY/s0/YT-3_%E7%AE%A1%E7%90%86-%E6%AF%8F%E9%80%B1%E8%8A%B16.4%E5%B0%8F%E6%99%82%E5%B9%ABAI%E6%93%A6%E5%B1%81%E8%82%A1%0A.png" },
+            { theme: "Q3", tag: "企業永續", platform: "LMS", title: "台灣產業升級核心關鍵，循環經濟列國家級戰略", time: "0.25h", author: "LMS 平台", desc: "從國家級戰略高度探討循環經濟與永續環境的實踐方向。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiSWELnS-OD5KmWuiwxFDQRGpcIi1ISt54Y2iHpX2hyphenhyphenG7E2qeLZ8uXo0cCksnqDMocnGDOLkbSTYRQFYcCDb9Y-2aDQriSI43pUCs05DsB7KQbVzL_CssFcVdLpMnZFEimZ3PLnjN9x8wtzx79UdrfrB24ItnE4m3lasqJgOYEmSsTJ8akpc-S-vHXgn0M/s0/YT-4_%E6%B0%B8%E7%BA%8C-%E5%BE%AA%E7%92%B0%E7%B6%93%E6%BF%9F%E5%88%97%E5%9C%8B%E5%AE%B6%E7%B4%9A%E6%88%B0%E7%95%A5.png" },
+
+            // ==================== Q2 主題內容 ====================
+            { theme: "Q2", tag: "時間管理", platform: "天下創新", title: "提升效能！高效時間管理全策略", time: "41分鐘", author: "吳沛樂 醫師", desc: "掌握高壓力工作環境下的核心時間管理，打破慣性拖延。", link: "https://www.leadercampus.com.tw/course-set/1487", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjNfeEAvMw2HEsngsyZ5AWW2htBIFSdkxgEKsvKE3A9Dk4aJ5ehI9EUO4zjfCGdzn8Af8A76bp8xoJaQwPfeXN6GR5ZyXBwTiWhYO3soYSMsB7y0_0YVSgsCIVsGDmrfqa1q77JG3KPemaFt74R6fZMtpdShhZIi9O4jtI9qg4ovrsUh9Cxa00Hh7mv6FU/s1600/%E5%A4%A9%E4%B8%8B-1_%E9%AB%98%E6%95%88%E6%99%82%E9%96%93%E7%AE%A1%E7%90%86%E5%85%A8%E7%AD%96%E7%95%A5.png" },
+            { theme: "Q2", tag: "職場提神", platform: "天下創新", title: "上班族提神系列：午睡＝偷懶？", time: "21分鐘", author: "康健雜誌", desc: "科學證實合理的午休能大幅提升後半天大腦的運作續航。", link: "https://www.leadercampus.com.tw/course-set/1715", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEju9GHaiEiNgZrNoTeoxiIvBGbS_ivnRY8BPLZRgzfE6wXb7VnoXtJ5EgcnKos292D1KbLxcrX6rsjJEsGLU9bI2lsFiGapGQOnAp5YW0RaacSlh7RcE7uMrQVNubHfRbm5bnpvNGzVzzY125uzz9k1UGTjBG4uZjChUSQQ5N3Q-ENQTbs1ZTndZEdysgo/s1600/%E5%A4%A9%E4%B8%8B-2_%E4%B8%8A%E7%8F%AD%E6%97%8F%E6%8F%90%E7%A5%9E%E7%B3%BB%E5%88%97%EF%BC%9A%E5%8D%88%E7%9D%A1%EF%BC%9D%E5%81%B7%E6%87%B6%EF%BC%9F.png" },
+            { theme: "Q2", tag: "AI 增效", platform: "天下創新", title: "職場生存外掛：解鎖 AI 核心 3 大能力", time: "46分鐘", author: "陳盈臻", desc: "教你如何將生成式 AI 全面融入專案、報告和團隊運作。", link: "https://www.leadercampus.com.tw/course-set/1934", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgOtHaBK62owVvj5vNwz4hiOvhQgfmNMXQhry-Xk5cHxQMEt_KY19aKjbRvRjM_cy71wGMf2-eXXUm8C6UsxWbbz0FZ6X_H6zSqgBLbZIxUIgH7VjeuNdXRbo0i3xYkNbR-PU4LMrEfKsoi5ODXj0bCebdx3EE84j-5nxv4oM3fzQUEPMiZ2_SAmkozq_s/s1600/%E5%A4%A9%E4%B8%8B-3_%E8%81%B7%E5%A0%B4%E7%94%9F%E5%AD%98%E5%A4%96%E6%8E%9B.png" },
+            { theme: "Q2", tag: "大腦科學", platform: "圖書館", title: "拯救手機腦：每天5分鐘，找回快樂與專注力", time: "電子書", author: "安德斯・韓森", desc: "解讀數位產品如何綁架我們的多巴胺。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=274961", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJPFlzJ4ck91dEE4TJ2opHEIWvr6kglvfQOJkkupJxgikO6SvF1E-ot2dh_PKrz4PDq7ixvr8pgP4-tPQRb6Bd6NBLhFF_f0C1_b7ifswb_-fLMl06Ejqep8M9VLgFcVEdfNnknEHq0eBrDjkcvdrXdqKbkGvPbOAOoYyk8EJeppceNkyRiA2vRGWkjQ0/s1600/book-1_%E6%8B%AF%E6%95%91%E6%89%8B%E6%A9%9F%E8%85%A6.png" },
+            { theme: "Q2", tag: "績效提升", platform: "圖書館", title: "你不是沒時間，而是沒精力！", time: "電子書", author: "唐希媛", desc: "透過精力金字塔理論，建立卓越的職場精力儲備。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=423572", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjfP7Hz9_auZC9opnUhYGfaSchPydldqVc8jsby1J2LS77ojXszzN6AoB8Nkl5n9-pUf7dV_cmkoQ_lBwn7wTLUg62ohO0DSoAFFIPfw8o-fqEBHQt4G0VWEZCbJ624bVG1c8uE60iyML7bHd1xWdMfbNeYlP7LCoUPzXzZovNVTZeSl8KTzgBK1B_yiZg/s1600/book-2_%E4%BD%A0%E4%B8%8D%E6%98%AF%E6%B2%92%E6%99%82%E9%96%93,%20%E8%80%8F%E6%98%AF%E6%B2%92%E7%B2%BE%E5%8A%9B!.png" },
+            { theme: "Q2", tag: "自癒修復", platform: "圖書館", title: "終結腦疲勞！台大醫師的高效三力自癒法", time: "電子書", author: "張立人", desc: "科學解析腦部疲勞機制，助同仁維持專注。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=193880", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinlSY2vn42MV34Apc4QyUvU2XU_zymPlbxNbNYYHnsVc5EMQWwE13Ga5myFcWVOiMS7xQifT68mL_EOxsNw906NZp-CgZVUH_xtFqwKFBcDAEwuvaecXkDFVLQyeHQOlxhqR8Mtfwa9nmUzjrx1bLAnBz9TRjFG1eIUvOEcv_XYFNEhT_biwwQzOQdXXc/s1600/book-3_%E7%B5%82%E7%B5%90%E8%85%A6%E7%96%B2%E5%8B%9E!%0A.png" },
+            { theme: "Q2", tag: "人生思維", platform: "LMS", title: "AI時代不想努力了?躺平是人生最貴的隱藏成本", time: "0.20h", author: "侯文詠", desc: "探討數位與 AI 時代下的努力價值。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZW_SlhCEuG35HN1hp2sYI9FnW7BErDIXivpdqpzu-ouf7umkNPp72rG-92IsvbBAdRkBx9ytYc_GL3XMTCcYhgo5u9_U68Xh1gdwtCoVrhuwrh8nFFPYWW6CsgWaA38lrIhbiuv_SSjs7dqdZjsvo238Lmc84bEcdlSovyBC6DvxZ2zbE3VK4F0ySR3g/s1600/YT-1_%E5%BF%83%E9%9D%88-AI%E6%99%82%E4%BB%A3%E4%B8%8D%E6%83%B3%E5%8A%AA%E5%8A%9B%E4%BA%86%EF%BC%9F%0A.png" },
+            { theme: "Q2", tag: "希望力量", platform: "LMS", title: "希望感是改變的動力 Hope drives change", time: "0.15h", author: "LMS 平台", desc: "學習在大變革時代下重建「希望感」。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHh-Ko2Yrjr1lOm-lYTrMyeA9ysX_lDgpxvcWuFIBg0oP0GVD-SXJurENV0DlWq22QoqYZ1rfzKkBPywApvLSRrToHD41WyALQDsua1hcvfesZRwkI4Q-LUduwUIvNJjZbCiY7mZPPx-h4Xwd_yr9lcIs3hhOCP5aKuwSj3NWAVTSXVf7UYdyekzj-lGI/s1600/YT-2_%E5%89%B5%E6%96%B0-%E5%B8%8C%E6%9C%9B%E6%84%9F%E6%98%AF%E6%94%B9%E8%AE%8A%E7%9A%84%E5%8B%95%E5%8A%9B.png" },
+            { theme: "Q2", tag: "職場溝通", platform: "LMS", title: "是新世代玻璃心，還是老一輩情緒勒索？", time: "0.20h", author: "李河泉", desc: "點出世代職場溝通中常遇見的心理盲區。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEirFGBk9G3iOiiPwt_KT-YO7gWHaRbPxEsu-ss4ul3EtS5vwD_hdVvlgLtsW8C7A4dpHXI2lcN1D_K16W-znILePq04ARMSS40fL2enkTqxL3_Y_Qxo1dJ-9ooXH4JXiJ1-wqw-_1hnmY0IclPLiNbJCCQnqMCr1Xu3sOgpwqIuSV-J4U7UsNT9A9AR5aA/s1600/YT-3_%E7%AE%A1%E7%90%86-%E6%AF%8F%E9%80%B1%E8%8A%B16.4%E5%B0%8F%E6%99%82%E5%B9%ABAI%E6%93%A6%E5%B1%81%E8%82%A1%0A.png" },
+            { theme: "Q2", tag: "循環經濟", platform: "LMS", title: "《永續e起來》廢棄再生永續進化，傳產轉型循環經濟", time: "0.25h", author: "永續頻道", desc: "深度剖析傳產之循環再生理念。", link: "https://lms.yfy.com/ehrd/eHRDOrg", image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghNmnuKp_bI-ayaJlts-REmVhI7QusjW3JIcz3dZvhSYUn0PlrLnsCe2cszK1kdA0YpnP7da9Z0HajCWzmn2sy8k6yhlSO89gXfQ6B2E1FudGjs7__vfEU_UXwG7OrvjDxjfHCK8wp4Q6O0MPLBVgZVDODch8ZIOAQccOPhq1suxsAbGUTXfZ1C7d5bJI/s1600/YT-4_%E6%B0%B8%E7%BA%8C-%E5%BE%AA%E7%92%B0%E7%B6%93%E6%BF%9F%E5%88%97%E5%9C%8B%E5%AE%B6%E7%B4%9A%E6%88%B0%E7%95%A5.png" },
+
+            // ==================== Q1 主題內容 ====================
+            { theme: "Q1", tag: "RPA 實戰", platform: "天下創新", title: "高效自動化流程：學會Power Automate Desktop輕鬆搞定重複工作", time: "2.20h", author: "天下創新", desc: "微軟 RPA 工具實戰操作，即使無程式基礎也能透過拖拉式視覺化開發實現 24 小時自動化。", link: "https://www.leadercampus.com.tw/course-set/1813", image: "https://lh3.googleusercontent.com/pw/AP1GczPicKxvFV0LS4PtL2YvBJvKr-jbPs7_OM8ZmrxsRDFQhvuBwvEKoe13Cm4rgEg_TRwJahvXJbly6IbNHEJC4uglzKeawFJH2RmGvkptztfoVi-78no=w1800" },
+            { theme: "Q1", tag: "決策應用", platform: "天下創新", title: "BCG問題解決力3：AI導入的高效決策", time: "1.55h", author: "波士頓顧問公司董事總經理 徐瑞廷", desc: "AI 時代別盲目跟進，要精準運用策略，讓技術為業務帶來正成長。", link: "https://www.leadercampus.com.tw/course-set/1681", image: "https://lh3.googleusercontent.com/pw/AP1GczOZZWu7tEWBdxeQBB6tBQuwlbxlQP1nwPYATIn-eOhhIFWtZWG7paCRPbcu3utZhrghsAf2WTwtvUAPyiCH33GhBK0pxr9ApeaRW78SQYcxA9UNzeM=w1800" },
+            { theme: "Q1", tag: "職場創意", platform: "天下創新", title: "AI時代，勝出關鍵不是技術而是創意", time: "0.37h", author: "天下創新", desc: "在 AI 普及的未來，技術將成為標配，唯有獨特的人類創意才是無法取代的競爭力。", link: "https://www.leadercampus.com.tw/course-set/1833", image: "https://lh3.googleusercontent.com/pw/AP1GczNMZHCaAGyYnUeVVCwNQVjPrYfmitUZjAT9wwbPmekbbRRNanlqLM3TW_7BcWG6D32Sn_3vIzEqvhjg7Tnjy7sN_a3xdzcXmnFA4w2-qQNaNJK6gsk=w1800" },
+            { theme: "Q1", tag: "知識管理", platform: "圖書館", title: "AI超神筆記術:NotebookLM高效資料整理與分析250技", time: "電子書", author: "文淵閣工作室編著", desc: "Google NotebookLM 深度應用，教你如何快速消化大量文獻。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=477102", image: "https://lh3.googleusercontent.com/pw/AP1GczMQ8moBHIYWBFk055VvegfnOOwoeCeTMWRlRrL1EILeQ06HG4YLpS-h2kuTzSmiEBKlOQUnY0ULd5m-OYR7rm2u9Tzdv-SaF8lLhYycsKEinSp4968=w1800" },
+            { theme: "Q1", tag: "Excel應用", platform: "圖書館", title: "ChatGPT x Excel自動化工作聖經", time: "電子書", author: "吳承穎(樂咖老師)", desc: "徹底解決 Excel 難題！學會用 AI 生成複雜公式與統計報表。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=408887", image: "https://lh3.googleusercontent.com/pw/AP1GczOkY13FKALvwZ441PGiImvQmnx5JYL6yrhlspmX0q1Pa6RFsscpXx7rhD2oAtA2jZwwqLCAl_j43gA5XfdqK9OQ6kl90Zx_WvAdxEMUajAGFZqkzwo=w1800" },
+            { theme: "Q1", tag: "Agent實戰", platform: "圖書館", title: "一本搞定AI數位員工實戰", time: "電子書", author: "謝孟諺", desc: "教你如何建立自己的「AI 代理人」。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=483504", image: "https://lh3.googleusercontent.com/pw/AP1GczN6nS9ML08NWHHbEiDDQ39GkGTaTqaw7_8mHAWJsWLmFuFN5p6S2d9RnlgeoSsA1KkI1_Yti2qM9tmSs98_8qPi98Q5z9LBgCOoPUpUcK4gMUIoWdk=w1800" },
+            { theme: "Q1", tag: "思維引導", platform: "LMS", title: "如何阻止人工智慧扼殺你的批判性思維", time: "0.25h", author: "TED (Advait Sarkar)", desc: "探討當我們把推理能力外包給人工智慧時的認知權衡。", link: "https://lms.yfy.com/eHRD/Homepage.html", image: "https://lh3.googleusercontent.com/pw/AP1GczPk4XRo70NLw7wZUJ-d60BOoWsiNxGeIa3xp1F2fnkcu7cM69KZp2AUoXgxjxDgA-PiHjx50Wt4kiqGVkiyTTvkRl7Yt-s2-7oExPQqa3KyMaBbAtk=w1800" },
+            { theme: "Q1", tag: "職涯因應", platform: "LMS", title: "人工智慧正在取代你的工作。現在該怎麼辦？", time: "0.25h", author: "TED (Vlad Tenev)", desc: "隨著 AI 對未來工作影響的焦慮增加，提供解方。", link: "https://lms.yfy.com/eHRD/Homepage.html", image: "https://lh3.googleusercontent.com/pw/AP1GczP1inVvDyC7gH1Rt0i_ObjjMCXJ2Vss_NXzFbKSu4bOt0IE7q7nXDJlMQJYgKyinEYxYDXfUjAHTFg_TrfLEawwbSBM-ju_Lz0M9GOolUpPNRqnBQE=w1800" },
+            { theme: "Q1", tag: "數據管理", platform: "LMS", title: "跟大聯盟學這套「勝率系統」", time: "0.20h", author: "哈佛商業評論", desc: "從大聯盟的數據管理學會人才佈局。", link: "https://lms.yfy.com/eHRD/Homepage.html", image: "https://lh3.googleusercontent.com/pw/AP1GczPeadqFuuMKFLGR98vSzxIhEYfmmHq7W8iWCnAcxeF6hbFzVNV3E4qeI55HGFBXFHjQlYz3z8rZvJ19FZcdJ4sfkBKnItPoRRv5JN-D0mp_LPlreuo=w1800" },
+            { theme: "Q1", tag: "環境永續", platform: "LMS", title: "AI永續的挑戰，是電網韌性", time: "0.38h", author: "天下雜誌", desc: "探討 AI 技術爆發下，基礎建設與能源韌性如何成為挑戰。", link: "https://lms.yfy.com/eHRD/Homepage.html", image: "https://lh3.googleusercontent.com/pw/AP1GczMJMqB4ojDr8s7VEFdawZrTnTs7XvI5yS77pfAvb0PT3XHXtGgRHIRzI8Ei6SOl9hWxFCIJ4OlGsN_4e6cO90YjcKnuld6zJmfEfdi4OZmHEtu_k_o=w1800" },
+
+            // ==================== 世界閱讀日 (WBD) 主題內容 ====================
+            { theme: "WBD", tag: "兒童文學", platform: "圖書館", title: "雞同鴨講辯論會", time: "電子書", author: "林哲璋", desc: "學習不只是說話，更是邏輯與尊重的溝通藝術。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=342708", image: "https://lh3.googleusercontent.com/pw/AP1GczPwLO6yqFhOID9O8gXceeI7ZB1VWHc2Oan5OZ03uUBfmjLwuxivXC27YcwHk4xbiHIcvOgNdyyL4kPfBLuXErujeJ5wSpZymygP_vvW-l5SJ2NB8DM=w1800" },
+            { theme: "WBD", tag: "兒童文學", platform: "圖書館", title: "寵物功夫植物大法", time: "電子書", author: "林哲璋", desc: "林哲璋老師的幽默力作，在日常與自然中點燃想像火花。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=314824", image: "https://lh3.googleusercontent.com/pw/AP1GczOf5Z4KpJfQtCmQCP3rZRAe9I4yYUnfpYqDYOeFiZdjrfPz9QYYMJDcAZNUOwv-VGB6uYfjxkF3BDhNWADhe1-6jJOwBMbH116mVgr-QTJvXw_yno8=w1800" },
+            { theme: "WBD", tag: "情緒覺察", platform: "圖書館", title: "親愛的快樂先生", time: "電子書", author: "林哲璋", desc: "引導孩子覺察與梳理情緒，建立家庭情感連結學問。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=314820", image: "https://lh3.googleusercontent.com/pw/AP1GczNznCtb5oq97jMgLVfKGrc1yOqFojuncJSP7UA8jze_a_2Hss6rhJlcK5lIgV1lEW7eOk2xn6GW6EpTDVPqN8hpkPGBHZNRAhkk91wnLrKcOBcrDwc=w1800" },
+            { theme: "WBD", tag: "雙閱讀素養", platform: "圖書館", title: "教出雙閱讀素養", time: "電子書", author: "黃國珍", desc: "掌握結合紙本深度與數位速度的思維。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=330737", image: "https://lh3.googleusercontent.com/pw/AP1GczOjNNc5NjAaUKN7XJuTMOnmSb8ajBovxnQWb1Di66JFgkFEMEKZxziletx6EEZ16vFIXlZXMuIp3wN2OIztLiRe-smv-FQj0BJlcf0doAUZQ-NmbjE=w1800" },
+            { theme: "WBD", tag: "薩提爾對話", platform: "圖書館", title: "薩提爾的親子對話", time: "電子書", author: "李儀婷", desc: "核對觀點、聚焦核心，用薩提爾心靈溝通模式。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=200548", image: "https://lh3.googleusercontent.com/pw/AP1GczNiAalbBZj0h8cnBTRnPLaKgjt62nVjk7miMe38HaR-CpjG5qFnr8aQ25nB6yop6IBtfmx5mkFFJa4OWpRihP2fW4yHiCUzR-s-PfbFG6Z0-FM_-I0=w1800" },
+            { theme: "WBD", tag: "親子情緒", platform: "圖書館", title: "教孩子跟情緒朋友", time: "電子書", author: "丹尼爾．席格", desc: "科學解析大腦運作，陪伴家長用左右腦開發孩子情緒整合力。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=83438", image: "https://lh3.googleusercontent.com/pw/AP1GczPFj0TuDvskFsQwdJ0FFcSeuRX5GgBUbYmcYY7hXdAmhjqPkgU8LIQTtaWRo4VrK0AbL1UkKBaum15paQRO1ZwFf-4uf5BMrsQCgK0dj-Atlj5TY6g=w2400" },
+            { theme: "WBD", tag: "趨勢思考", platform: "圖書館", title: "AI做不到的事", time: "電子書", author: "高橋昌一郎", desc: "引導思考：在AI高度演進的時代，我們如何磨練並建立不凡的同理心。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=487703", image: "https://lh3.googleusercontent.com/pw/AP1GczPNkfjsk1-VeZp5QgKdPnHA0w_Owbj2U3SKrmhO3RNPER3IJbDah39Kh5r7TgTSoSlpsVb43Q3TXnJDWfnKvTb_cR5OKUQVD4KEsIypQWo54oczQ9k=w2400" },
+            { theme: "WBD", tag: "生活智慧", platform: "圖書館", title: "紙類整理術", time: "電子書", author: "石阪京子", desc: "整理身邊堆疊的紙類與雜物，系統化重整大腦思緒。", link: "https://yfy.ebook.hyread.com.tw/bookDetail.jsp?id=480705", image: "https://lh3.googleusercontent.com/pw/AP1GczMhDq-WDdi2cx9NkK0u5nrRKYtUNle8wokiE5R9Z1gvlPD0w1RgK_yBuRuDwI7eBbXxufvYdo9IRycHO40N1F9h1gPyCow2hk8gvpnM28Rw8tIDSq4=w2400" }
+        ];
+
+        const selectedIds = new Set();
+
+        let currentTheme = 'Q4';
+        function filterTheme(themeId) {
+            currentTheme = themeId;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active', 'q4-active', 'q3-active', 'club-active'));
+            const activeBtn = document.getElementById('btn-theme-' + themeId);
+            if (activeBtn) {
+                if (themeId === 'Q4') {
+                    activeBtn.classList.add('q4-active');
+                } else if (themeId === 'Q3') {
+                    activeBtn.classList.add('q3-active');
+                } else {
+                    activeBtn.classList.add('active');
+                }
+            }
+            render();
+        }
+        function quickSelect(theme) {
+            filterTheme(theme);
+            document.getElementById('resource-section').scrollIntoView({ behavior: 'smooth' });
+        }
+        function scrollToClub() {
+            document.getElementById('club-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function writeToClipboard(text, onDone) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+            } else {
+                fallbackCopy(text, onDone);
+            }
+        }
+        function fallbackCopy(text, onDone) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            if (onDone) onDone();
+        }
+
+        function copyVoteInvite(btn) {
+            const text = "快來幫忙投票！AI CLUB 樂活・智造所 11月「AI 生活儀式感」作品票選中\n投下你神聖的一票，支持喜愛的參賽者晉級年度決選（最高獎金 5,000 元）！\n投票網址：https://ai-club-yfy11m.ai.studio/\n票選截止：2027/01/07 18:00 止";
+            const orig = btn.innerHTML;
+            writeToClipboard(text, () => {
+                btn.innerHTML = "<span>✓</span> 已複製投票文案";
+                setTimeout(() => { btn.innerHTML = orig; }, 2000);
+            });
+        }
+
+        function shareSingle(idx, btn) {
+            const item = resourceData[idx];
+            if (!item) return;
+            const text = `推薦你這項學習資源｜${item.title}\n平台：${item.platform}（${item.tag}）\n連結：${item.link}`;
+            const orig = btn.innerText;
+            writeToClipboard(text, () => {
+                btn.innerText = "已複製 ✓";
+                setTimeout(() => { btn.innerText = orig; }, 1800);
+            });
+        }
+
+        function toggleSelect(idx, checkbox) {
+            if (checkbox.checked) {
+                selectedIds.add(idx);
+            } else {
+                selectedIds.delete(idx);
+            }
+            const card = document.getElementById('card-' + idx);
+            if (card) card.classList.toggle('selected', checkbox.checked);
+            updateBatchBar();
+        }
+
+        function updateBatchBar() {
+            const bar = document.getElementById('batch-share-bar');
+            const count = document.getElementById('selected-count');
+            count.innerText = selectedIds.size;
+            bar.classList.toggle('hidden', selectedIds.size === 0);
+        }
+
+        function buildBatchShareText() {
+            const items = Array.from(selectedIds).sort((a, b) => a - b).map(i => resourceData[i]).filter(Boolean);
+            const lines = items.map((item, n) => `${n + 1}. 【${item.platform}】${item.title}\n   ${item.link}`);
+            return `推薦你這 ${items.length} 項豐學習精選資源：\n\n${lines.join('\n\n')}`;
+        }
+
+        function copyBatchShare(btn) {
+            if (selectedIds.size === 0) return;
+            const orig = btn.innerText;
+            writeToClipboard(buildBatchShareText(), () => {
+                btn.innerText = "已複製全部 ✓";
+                setTimeout(() => { btn.innerText = orig; }, 2000);
+            });
+        }
+
+        function emailBatchShare() {
+            if (selectedIds.size === 0) return;
+            const subject = encodeURIComponent(`豐學習｜多元學習資源推薦（共 ${selectedIds.size} 堂）`);
+            const body = encodeURIComponent(buildBatchShareText());
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+
+        function clearSelections() {
+            selectedIds.clear();
+            updateBatchBar();
+            render();
+        }
+
+        function render() {
+            const grid = document.getElementById('resource-grid');
+            const data = resourceData
+                .map((item, idx) => ({ item, idx }))
+                .filter(entry => currentTheme === 'all' || entry.item.theme === currentTheme);
+
+            grid.innerHTML = data.map(({ item, idx }) => {
+                const isSelected = selectedIds.has(idx);
+                return `
+                <div id="card-${idx}" class="map-card shadow-sm hover:shadow-xl ${isSelected ? 'selected' : ''}">
+                    <div class="card-image-wrapper">
+                        <label class="absolute top-3 left-3 z-10 flex items-center gap-1.5 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full shadow border border-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer hover:border-[#18568C]">
+                            <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelect(${idx}, this)" class="accent-[#18568C] w-3.5 h-3.5 cursor-pointer">
+                            加入分享
+                        </label>
+                        <img src="${item.image}" alt="${item.title}" onerror="this.src='https://placehold.co/800x450'">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-black px-3 py-1 bg-slate-100 text-slate-600 rounded-full">${item.tag}</span>
+                            <span class="platform-tag platform-${item.platform} text-[10px] px-2 py-1 rounded font-bold border">${item.platform}</span>
+                        </div>
+                        <h3 class="text-lg font-black text-slate-800 mb-2 line-clamp-3">${item.title}</h3>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-4">${item.author} • ${item.time}</p>
+                        <p class="text-xs text-slate-500 leading-relaxed line-clamp-3 mb-6">${item.desc}</p>
+                        <div class="mt-auto flex items-center gap-2">
+                            <a href="${item.link}" target="_blank" class="flex-1 p-3.5 bg-slate-900 hover:bg-indigo-600 text-white text-center text-xs font-black rounded-2xl transition-all">立即前往學習</a>
+                            <button onclick="shareSingle(${idx}, this)" class="px-4 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black rounded-2xl border border-slate-200 transition-all whitespace-nowrap">📤 分享</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+        window.onload = () => filterTheme('Q4');
+    </script>
+</body>
+</html>
